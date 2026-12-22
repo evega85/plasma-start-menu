@@ -6,3 +6,4 @@ Public-bound project: no names, clients, private paths or logos in code, docs, p
 - KWin ignores `startSystemResize` for it, and Qt menus and tooltips can land in the wrong place in it, so resizing and lists (`sheet`) are done in the view.
 - QML lists are not JS arrays: use `Logic.isFolder`, not `Array.isArray`.
 - Text that goes to the shell must pass through `quoted()`.
+- `run.sh` hides your real screen from the test session; without that KDE opened its Welcome Center on it at every run.

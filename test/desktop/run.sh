@@ -12,8 +12,9 @@ fi
 mkdir -p "$W/fs/demo/Projects/Cabin" "$W/fs/demo/Photos" "$W/fs/demo/Skipme" "$W/fs/names/Work"
 touch "$W/fs/demo/Projects/Cabin/Cabin "{"floor plan.pdf","site plan.dwg",budget.xlsx} "$W/fs/demo/Photos/cabin-lake.jpg" "$W/fs/demo/Skipme/cabin hidden.txt" "$W/fs/names/Work/cabin cloud.pdf"
 python3 "$here/mk.py" "$W" "$here/../../package" "$side" $l $f "${3:-0}"
+printf '[Module-kded_plasma_welcome]\nautoload=false\n' > "$W/t-$side/config/kded6rc"      # no Welcome Center for the "new" user
 export T="$W/t-$side" SOCK="start-folders-$side" MORE="$3"
-unset DISPLAY
+unset DISPLAY WAYLAND_DISPLAY      # so nothing started in the test can open on your own screen
 export KWIN_WAYLAND_NO_PERMISSION_CHECKS=1 KWIN_SCREENSHOT_NO_PERMISSION_CHECKS=1 QT_QPA_PLATFORMTHEME=kde
 export XDG_MENU_PREFIX=plasma- XDG_CURRENT_DESKTOP=KDE KDE_SESSION_VERSION=6 KDE_FULL_SESSION=true
 export XDG_CONFIG_DIRS="$T/config/kdedefaults:/etc/xdg" XDG_CONFIG_HOME="$T/config" XDG_CACHE_HOME="$T/cache" XDG_STATE_HOME="$T/state"
