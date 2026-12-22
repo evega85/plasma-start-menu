@@ -150,7 +150,7 @@ PlasmoidItem {
             grab = Qt.point(holdRight ? p.x : w - p.x, holdBottom ? p.y : h - p.y);
             live = Qt.size(w, h);
             since = Date.now();
-            frame.room = Qt.size(holdRight ? x0 + w - l : l + area.width - x0, holdBottom ? y0 + h - t : t + area.height - y0);
+            frame.room = Qt.size(Math.min(area.width, holdRight ? x0 + w - l : l + area.width - x0), Math.min(area.height, holdBottom ? y0 + h - t : t + area.height - y0));
             resizing = true;       // only once the room is set: an empty window crashes plasmashell
             if (holdRight) x = l;
             if (holdBottom) y = t;
@@ -169,6 +169,13 @@ PlasmoidItem {
             resizing = false;
             place();
         }
+
+        // The zoom, resolution or panel changed: drop a drag in progress and go back beside the button
+        readonly property rect screenRect: Plasmoid.containment ? Plasmoid.containment.screenGeometry : Qt.rect(0, 0, 1280, 800)
+        onAreaChanged: followScreen()
+        onScreenRectChanged: followScreen()
+        function followScreen(): void { resizing = false; if (visible) { place(); replace.restart(); } }
+        property Timer replace: Timer { interval: 300; onTriggered: if (dialog.visible && !dialog.resizing) dialog.place() }      // the panel moves a little later
 
         // Beside the button, whichever edge the panel is on, kept on this screen.
         function place(): void {
