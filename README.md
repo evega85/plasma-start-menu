@@ -31,7 +31,8 @@ To update, use `-u` instead of `-i`, then restart Plasma: `systemctl --user rest
 ## File search
 - It searches names only, never what is inside files. Nothing leaves your computer.
 - It scans your chosen folders when the menu opens, at most once a minute, and keeps the list in `~/.cache/start-folders`.
-- Hidden folders and a few program folders, such as `node_modules`, are skipped.
+- Hidden folders and a few program folders, such as `node_modules`, are skipped. Add your own in the settings.
+- Slow network or cloud drive? Keep a folder holding only its file names, and add it as `~/CloudNames = ~/Cloud`. Results open from the real place and show a small cloud.
 - Needs Python 3. `zstd` and `ripgrep` make it faster but are optional.
 - It can be turned off in the settings.
 

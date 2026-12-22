@@ -341,7 +341,7 @@ FocusScope {
                             top.push({ row: i, name: m.display, note: group, icon: m.decoration, app: String(m.favoriteId ?? "").replace(/^applications:/, "") });
                         }
                         const shown = files.length && f === "all" ? top.slice(0, 6) : top;
-                        const list = shown.concat(files.map(x => ({ row: -1, name: x.name, note: x.dir, path: x.path, icon: iconFor(x) })));
+                        const list = shown.concat(files.map(x => ({ row: -1, name: x.name, note: x.dir, path: x.path, cloud: x.cloud, icon: iconFor(x) })));
                         if (shown.length) shown[0].title = "Apps and more";
                         if (list.length > shown.length) list[shown.length].title = search.text ? "Files" : "Latest";
                         // New words start at the top; late results for the same words leave the choice alone
@@ -384,6 +384,7 @@ FocusScope {
                                 Kirigami.Icon { source: hit.modelData.icon; Layout.preferredWidth: 32; Layout.preferredHeight: 32 }
                                 PC.Label { text: hit.modelData.name; textFormat: Text.PlainText; elide: Text.ElideMiddle; Layout.fillWidth: true; Layout.preferredWidth: 3 }
                                 PC.Label { text: hit.modelData.note; textFormat: Text.PlainText; opacity: 0.6; elide: Text.ElideMiddle; horizontalAlignment: Text.AlignRight; Layout.fillWidth: true; Layout.preferredWidth: 2 }
+                                Kirigami.Icon { visible: !!hit.modelData.cloud; source: "cloudstatus"; fallback: "folder-cloud"; Layout.preferredWidth: 16; Layout.preferredHeight: 16; opacity: 0.6 }
                             }
                             onClicked: results.run(hit.index)
                             TapHandler {

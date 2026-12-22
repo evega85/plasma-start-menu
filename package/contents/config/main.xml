@@ -5,6 +5,7 @@
     <entry name="icon" type="String"><default>start-here-kde-symbolic</default></entry>
     <entry name="fileSearch" type="Bool"><default>true</default></entry>
     <entry name="searchFolders" type="StringList"><label>Folders whose file names are searched; empty = the home folder</label><default></default></entry>
+    <entry name="skipFolders" type="StringList"><label>Folder names or paths left out of the file search</label><default></default></entry>
     <entry name="pins" type="String"><label>JSON list: {"id"} for an app, {"name","apps"} for a folder</label><default></default></entry>
     <entry name="popupW" type="Int"><label>Size the menu was dragged to; 0 = default</label><default>0</default></entry>
     <entry name="popupH" type="Int"><default>0</default></entry>

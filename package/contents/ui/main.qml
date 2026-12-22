@@ -50,7 +50,7 @@ PlasmoidItem {
     property var files: []
     readonly property bool fileSearch: Plasmoid.configuration.fileSearch
     readonly property string filesPy: "python3 -I '" + decodeURIComponent(String(Qt.resolvedUrl("../code/files.py")).replace("file://", "")).replace(/'/g, "'\\''") + "'"
-    readonly property string folders: quoted(Array.from(Plasmoid.configuration.searchFolders ?? []).join("\n"))
+    readonly property string folders: quoted(JSON.stringify({ folders: Array.from(Plasmoid.configuration.searchFolders ?? []), skip: Array.from(Plasmoid.configuration.skipFolders ?? []) }))
     property string wanted: ""
     // Safe inside single quotes in a shell command
     function quoted(text: string): string { return "'" + encodeURIComponent(text).replace(/'/g, "%27") + "'"; }
