@@ -1,0 +1,15 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [{ "Name": "evega85" }],
+        "Category": "Application Launchers",
+        "Description": "Start menu with app folders: drop one app on another to group them. Searches apps and file names.",
+        "Icon": "start-here-kde",
+        "Id": "io.github.evega85.startfolders",
+        "License": "GPL-3.0-or-later",
+        "Name": "Start Folders",
+        "Version": "0.1.0"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0",
+    "X-Plasma-Provides": ["org.kde.plasma.launchermenu"]
+}
