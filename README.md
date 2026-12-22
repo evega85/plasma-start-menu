@@ -29,6 +29,7 @@ To open it with the Windows (Meta) key: open the menu, click your picture, then 
 To update, use `-u` instead of `-i`, then restart Plasma: `systemctl --user restart plasma-plasmashell`.
 
 ## File search
+- Paste a full path (`/…`, `~/…` or `file://…`) to get that file or folder. If it has moved, files of the same name are listed, best folder match first.
 - It searches names only, never what is inside files. Nothing leaves your computer.
 - It scans your chosen folders when the menu opens, at most once a minute, and keeps the list in `~/.cache/start-folders`.
 - Hidden folders and a few program folders, such as `node_modules`, are skipped. Add your own in the settings.

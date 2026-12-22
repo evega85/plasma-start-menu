@@ -77,7 +77,47 @@ def refresh(where):
                 os.remove(f"{CACHE}/{old}")
 
 
+def as_path(query):
+    """The path in a pasted or typed "/…", "~/…" or "file://…", else None"""
+    text = query.strip().strip("'\"").strip()
+    if text.startswith("file://"):
+        text = unquote(text[7:])
+    if not (text.startswith("/") or text == "~" or text.startswith("~/")):
+        return None
+    path = os.path.expanduser(text)
+    without_line = re.sub(r"(:\d+){1,2}$", "", path)          # file.py:12, as programs print it
+    return without_line if not os.path.lexists(path) and os.path.lexists(without_line) else path
+
+
+def by_path(where, path, limit):
+    """What is at `path`; else what starts that way (still typing); else files of that name elsewhere, best folder match first"""
+    hit = lambda f: {"name": os.path.basename(f.rstrip("/")) or "/", "dir": where.shown(os.path.dirname(f.rstrip("/")) or "/"),
+                     "path": f, "folder": os.path.isdir(f), "cloud": False}
+    parent, start = os.path.split(path)
+    here = [hit(os.path.normpath(path))] if start and os.path.lexists(path) else []
+    if not start and os.path.isdir(parent):
+        here = [hit(os.path.normpath(parent))]
+    try:
+        names = [n for n in os.listdir(parent) if n.lower().startswith(start.lower()) and (start.startswith(".") or not n.startswith("."))]
+    except OSError:
+        names = []
+    here += [hit(os.path.join(parent, n)) for n in sorted(names, key=str.lower)[:limit] if n != start]
+    if here or not start:
+        return here[:limit]
+    parts = path.lower().split("/")[:-1]
+    def alike(x):                                            # how many folders match, counted back from the file
+        theirs, n = x["path"].lower().split("/")[:-1], 0
+        while n < min(len(parts), len(theirs)) and parts[-1 - n] == theirs[-1 - n]:
+            n += 1
+        return n
+    same = [x for x in search(where, start, "all", 400) if x["name"].lower() == start.lower()]
+    return sorted(same, key=alike, reverse=True)[:limit]
+
+
 def search(where, query, kind, limit=40):
+    path = as_path(query)
+    if path and kind != "app":
+        return by_path(where, path, limit)
     words = query.lower().split()
     exts = [w[1:] for w in words if re.fullmatch(r"\*?\.[a-z0-9]{1,8}", w) for w in [w.lstrip("*")]]
     words = [w for w in words if not re.fullmatch(r"\*?\.[a-z0-9]{1,8}", w)]
