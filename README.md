@@ -14,7 +14,7 @@ A start menu for KDE Plasma 6 with app folders: drop one app on another and they
 - **Search:** apps, system settings, sums, recent documents, and file names in the folders you choose.
 - **Filter:** only PDFs, drawings, documents, pictures and so on. Or type an extension, such as `cabin .dwg`. A filter with no words shows the newest files.
 - **Resize:** drag the marked corner or a free edge. The size is remembered.
-- **Settings:** click your picture at the bottom left.
+- **Settings:** click your picture at the bottom left for the menu's own settings, or the gear for System Settings.
 - Works with the panel on any side of the screen.
 
 ## Install

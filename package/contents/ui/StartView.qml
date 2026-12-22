@@ -494,6 +494,7 @@ FocusScope {
                 PC.ToolTip.visible: hovered
                 PC.ToolTip.delay: Kirigami.Units.toolTipDelay
             }
+            Power { text: "System Settings"; icon.name: "configure"; onClicked: view.launcher.launch("systemsettings.desktop") }
             Power { text: "Lock"; icon.name: "system-lock-screen"; onClicked: { view.launcher.close(); view.launcher.session.lock(); } }
             Power { text: "Sleep"; icon.name: "system-suspend"; visible: view.launcher.session.canSuspend; onClicked: { view.launcher.close(); view.launcher.session.suspend(); } }
             Power { text: "Log out"; icon.name: "system-log-out"; onClicked: { view.launcher.close(); view.launcher.session.requestLogout(); } }
