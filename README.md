@@ -14,6 +14,7 @@ A start menu for KDE Plasma 6 with app folders: drop one app on another and they
 - **Search:** apps, system settings, sums, recent documents, and file names in the folders you choose.
 - **Filter:** only PDFs, drawings, documents, pictures and so on. Or type an extension, such as `cabin .dwg`. A filter with no words shows the newest files.
 - **Resize:** drag the marked corner or a free edge. The size is remembered.
+- **Settings:** click your picture at the bottom left.
 - Works with the panel on any side of the screen.
 
 ## Install
@@ -23,7 +24,7 @@ kpackagetool6 -t Plasma/Applet -i start-folders/package
 ```
 Then right-click the panel, choose Add Widgets, and add **Start Folders**.
 
-To open it with the Windows (Meta) key: right-click its button, choose Configure, then Keyboard Shortcuts. If another launcher uses the key, take it off there first.
+To open it with the Windows (Meta) key: open the menu, click your picture, then Keyboard Shortcuts. If another launcher uses the key, take it off there first.
 
 To update, use `-u` instead of `-i`, then restart Plasma: `systemctl --user restart plasma-plasmashell`.
 

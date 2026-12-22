@@ -115,6 +115,7 @@ PlasmoidItem {
         close();
     }
     function close() { dialog.visible = false; }
+    function openSettings(): void { close(); Plasmoid.internalAction("configure")?.trigger(); }
 
     // The panel's own popup follows the Plasma theme's small corners, so Start draws its own window.
     PlasmaCore.Dialog {

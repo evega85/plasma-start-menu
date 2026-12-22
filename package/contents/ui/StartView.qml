@@ -474,6 +474,18 @@ FocusScope {
                 Layout.preferredHeight: 32
                 Kirigami.ShadowedImage { id: face; anchors.fill: parent; radius: width / 2; source: view.launcher.user.faceIconUrl; visible: status === Image.Ready; fillMode: Image.PreserveAspectCrop; sourceSize: Qt.size(104, 104) }
                 Kirigami.Icon { anchors.fill: parent; source: "user-identity"; visible: !face.visible }
+                // Click the picture for the menu's settings
+                Rectangle { anchors.fill: parent; anchors.margins: -4; radius: width / 2; color: "transparent"; border.width: 2; border.color: Kirigami.Theme.highlightColor; visible: avatarMouse.containsMouse }
+                MouseArea {
+                    id: avatarMouse
+                    anchors.fill: parent
+                    anchors.margins: -4
+                    hoverEnabled: true
+                    cursorShape: Qt.PointingHandCursor
+                    onClicked: view.launcher.openSettings()
+                    Accessible.role: Accessible.Button
+                    Accessible.name: "Menu settings"
+                }
             }
             PC.Label { text: view.launcher.user.fullName || view.launcher.user.loginName; Layout.fillWidth: true; Layout.leftMargin: 6; elide: Text.ElideRight }
             component Power: PC.ToolButton {
