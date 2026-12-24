@@ -32,8 +32,9 @@ class Where:
         lines = [f for f in given.get("folders", []) if f.strip()] or [HOME]
         self.mirrors = {full(a): full(b) for a, sep, b in (f.partition(" = ") for f in lines) if sep}
         found = sorted({full(f.partition(" = ")[0]) for f in lines})
-        # Not twice: leave out a folder inside another one in the list
-        self.roots = [f for f in found if not any(f != g and f.startswith(g.rstrip("/") + "/") for g in found)]
+        # Not twice: leave out a folder inside another one in the list, unless it is hidden there (hidden folders are skipped)
+        inside = lambda f, g: f != g and f.startswith(g.rstrip("/") + "/") and "/." not in f[len(g.rstrip("/")):]
+        self.roots = [f for f in found if not any(inside(f, g) for g in found)]
         # Not there now, such as an unplugged drive. The list keeps its names, so it is complete the moment it is back.
         self.away = [f for f in self.roots if not os.path.isdir(f)]
         self.skip = [f.strip() for f in given.get("skip", []) if f.strip()]
