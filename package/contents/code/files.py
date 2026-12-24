@@ -31,9 +31,11 @@ class Where:
         full = lambda f: os.path.realpath(os.path.expanduser(f.strip()))
         lines = [f for f in given.get("folders", []) if f.strip()] or [HOME]
         self.mirrors = {full(a): full(b) for a, sep, b in (f.partition(" = ") for f in lines) if sep}
-        found = sorted({f for f in (full(f.partition(" = ")[0]) for f in lines) if os.path.isdir(f)})
+        found = sorted({full(f.partition(" = ")[0]) for f in lines})
         # Not twice: leave out a folder inside another one in the list
         self.roots = [f for f in found if not any(f != g and f.startswith(g.rstrip("/") + "/") for g in found)]
+        # Not there now, such as an unplugged drive. The list keeps its names, so it is complete the moment it is back.
+        self.away = [f for f in self.roots if not os.path.isdir(f)]
         self.skip = [f.strip() for f in given.get("skip", []) if f.strip()]
         key = hashlib.sha256(json.dumps([self.roots, self.skip]).encode()).hexdigest()[:12]
         self.list = f"{CACHE}/{key}.{'zst' if ZSTD else 'gz'}"
@@ -66,7 +68,13 @@ def refresh(where):
         tmp = CACHE + "/new"
         with open(tmp, "wb") as out:
             z = subprocess.Popen(["nice", ZSTD or "gzip", "-1", "-q", "-c"], stdin=subprocess.PIPE, stdout=out)
+            if where.away and os.path.exists(target):
+                away = tuple(os.fsencode(r.rstrip("/") + "/") for r in where.away)
+                with subprocess.Popen([ZSTD or "gzip", "-dcq", target], stdout=subprocess.PIPE) as was:
+                    z.stdin.writelines(x for x in was.stdout if x.split(b"\t", 2)[-1].startswith(away))
             for root in where.roots:
+                if root in where.away:
+                    continue
                 subprocess.run(["nice", "find", root, "-mindepth", "1", "-xdev", "(", *skip, ")", "-prune", "-o",
                                 "-printf", r"%Ts\t%y\t%p\n"], stdout=z.stdin, stderr=subprocess.DEVNULL)
             z.stdin.close()

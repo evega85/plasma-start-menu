@@ -28,10 +28,14 @@ To open it with the Windows (Meta) key: open the menu, click your picture, then 
 
 To update, use `-u` instead of `-i`, then restart Plasma: `systemctl --user restart plasma-plasmashell`.
 
+## Scrolling
+Scroll down past the end of your pins to open All apps, and up past its top to go back.
+
 ## File search
 - Paste a full path (`/…`, `~/…` or `file://…`) to get that file or folder. If it has moved, files of the same name are listed, best folder match first.
 - It searches names only, never what is inside files. Nothing leaves your computer.
 - It scans your chosen folders when the menu opens, at most once a minute, and keeps the list in `~/.cache/start-folders`.
+- A drive that is not connected keeps its place in the list, so its files are found again as soon as it is back.
 - Hidden folders and a few program folders, such as `node_modules`, are skipped. Add your own in the settings.
 - Slow network or cloud drive? Keep a folder holding only its file names, and add it as `~/CloudNames = ~/Cloud`. Results open from the real place and show a small cloud.
 - Needs Python 3. `zstd` and `ripgrep` make it faster but are optional.

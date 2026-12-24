@@ -1,6 +1,6 @@
 #!/bin/bash
 # Try the widget in a hidden Plasma session, with a simulated mouse. Your own desktop is not touched.
-#   run.sh <empty work folder> [bottom|left|top|right] [1 = also open a folder, search and open the settings]
+#   run.sh <empty work folder> [bottom|left|top|right] [1 = also open a folder, search and open the settings; wheel or wheel-long = scroll, results in t-<side>/wheel.txt]
 # Pictures land in <work folder>/t-<side>/{a,b,c,d}.png and the log in app.log. Needs kwin_wayland, spectacle, gcc, wayland-scanner.
 set -e
 here="$(dirname "$(readlink -f "$0")")"; mkdir -p "$1"; W="$(readlink -f "$1")"; side="${2:-bottom}"

@@ -52,6 +52,8 @@ PlasmoidItem {
     readonly property string filesPy: "python3 -I '" + decodeURIComponent(String(Qt.resolvedUrl("../code/files.py")).replace("file://", "")).replace(/'/g, "'\\''") + "'"
     readonly property string folders: quoted(JSON.stringify({ folders: Array.from(Plasmoid.configuration.searchFolders ?? []), skip: Array.from(Plasmoid.configuration.skipFolders ?? []) }))
     property string wanted: ""
+    property bool waiting: false          // for the answer to `wanted`; the first one after a change of folders takes seconds
+    readonly property bool looking: ask.running || waiting
     // Safe inside single quotes in a shell command
     function quoted(text: string): string { return "'" + encodeURIComponent(text).replace(/'/g, "%27") + "'"; }
     onQueryChanged: ask.restart()
@@ -61,6 +63,7 @@ PlasmoidItem {
         onTriggered: {
             const q = start.query.trim();
             start.wanted = (q || start.filter !== "all") && start.filter !== "app" && Plasmoid.configuration.fileSearch ? start.filesPy + " search " + start.folders + " " + start.quoted(q) + " " + start.filter : "";
+            start.waiting = !!start.wanted;
             if (start.wanted) shell.connectSource(start.wanted); else start.files = [];
         }
     }
@@ -70,6 +73,7 @@ PlasmoidItem {
         onNewData: (source, data) => {
             disconnectSource(source);
             if (source === start.wanted) {
+                start.waiting = false;
                 try { start.files = JSON.parse(data.stdout); } catch (e) { start.files = []; }
             } else if (source.startsWith(start.filesPy + " refresh") && start.wanted) ask.restart();
         }

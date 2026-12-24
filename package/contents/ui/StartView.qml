@@ -396,7 +396,36 @@ FocusScope {
                             }
                         }
                     }
-                    PC.Label { anchors.centerIn: parent; visible: results.count === 0 && !merge.running; opacity: 0.6; text: "Nothing found" }
+                    PC.Label { anchors.centerIn: parent; visible: results.count === 0 && !merge.running; opacity: 0.6; text: view.launcher.looking ? "Searching…" : "Nothing found" }
+                }
+            }
+            // Scrolling on past the end of the pins opens All apps; scrolling up past its top goes back. The scroll has to
+            // start at the edge, so a fast one through a long page stops there. It only watches: the pages still scroll.
+            Item {
+                anchors.fill: parent
+                z: 5
+                WheelHandler {
+                    target: null
+                    blocking: false
+                    acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad
+                    property double last: 0
+                    property int way: 0          // the edge this scroll started at: -1 the end of the pins, 1 the top of All apps
+                    property real sum: 0
+                    onWheel: event => {
+                        const d = event.angleDelta.y || event.pixelDelta.y, now = Date.now(), starts = now - last > 250;
+                        last = now;
+                        if (starts) {
+                            const idle = !view.searching && !view.letters && view.folder < 0 && !sheet.visible && pinGrid.dragIndex < 0;
+                            sum = 0;
+                            way = !idle ? 0 : view.allApps ? (allList.atYBeginning ? 1 : 0) : pinnedPage.atYEnd ? -1 : 0;
+                        }
+                        if (!way || d * way <= 0) return;
+                        sum += Math.abs(d);
+                        if (sum < 60) return;                // half a wheel click: a brush of the touchpad is not enough
+                        way = 0;
+                        if (!view.allApps) allList.positionViewAtBeginning();
+                        view.allApps = !view.allApps;
+                    }
                 }
             }
             // Open folder
