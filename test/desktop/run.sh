@@ -15,6 +15,8 @@ python3 "$here/mk.py" "$W" "$here/../../package" "$side" $l $f "${3:-0}"
 printf '[General]\nLastSeenVersion=%s\n' "$(plasmashell --version | grep -oE '[0-9.]+$')" > "$W/t-$side/config/plasma-welcomerc"      # no Welcome Center for the "new" user
 export T="$W/t-$side" SOCK="start-folders-$side" MORE="$3"
 unset DISPLAY; export WAYLAND_DISPLAY="$SOCK"      # everything started in the test opens on its hidden screen, not on yours
+# Its own runtime folder: the test session's document portal otherwise unmounts yours, and Flatpak apps can't open files
+export XDG_RUNTIME_DIR="$(mktemp -d /tmp/sfrun.XXXXXX)"; trap 'fusermount3 -uq "$XDG_RUNTIME_DIR/doc" 2>/dev/null; sleep 1; rm -rf --one-file-system "$XDG_RUNTIME_DIR"' EXIT
 export KWIN_WAYLAND_NO_PERMISSION_CHECKS=1 KWIN_SCREENSHOT_NO_PERMISSION_CHECKS=1 QT_QPA_PLATFORMTHEME=kde
 export XDG_MENU_PREFIX=plasma- XDG_CURRENT_DESKTOP=KDE KDE_SESSION_VERSION=6 KDE_FULL_SESSION=true
 export XDG_CONFIG_DIRS="$T/config/kdedefaults:/etc/xdg" XDG_CONFIG_HOME="$T/config" XDG_CACHE_HOME="$T/cache" XDG_STATE_HOME="$T/state"
