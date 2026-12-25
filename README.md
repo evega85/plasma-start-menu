@@ -19,8 +19,8 @@ A start menu for KDE Plasma 6 with app folders: drop one app on another and they
 
 ## Install
 ```
-git clone <this repo>
-kpackagetool6 -t Plasma/Applet -i start-folders/package
+git clone https://github.com/evega85/plasma-start-menu.git
+kpackagetool6 -t Plasma/Applet -i plasma-start-menu/package
 ```
 Then right-click the panel, choose Add Widgets, and add **Start Folders**.
 
