@@ -22,6 +22,12 @@ function tidy(list) {
 }
 function parse(text) { try { return tidy(JSON.parse(text || "[]")); } catch (err) { return []; } }
 
+// Columns for an open folder: close to square, with the fewest gaps. 2: 2, 4: 2+2, 5: 3+2, 6: 3+3, 7: 4+3
+function balancedColumns(n, most) {
+    const c = Math.max(1, Math.ceil(Math.sqrt(n))), gaps = k => Math.ceil(n / k) * k - n;
+    return Math.max(1, Math.min(most, gaps(c + 1) < gaps(c) ? c + 1 : c));
+}
+
 function canGroup(list, from, onto) { return from !== onto && !!list[from] && !!list[onto] && !isFolder(list[from]); }
 function group(list, from, onto) {
     if (!canGroup(list, from, onto)) return tidy(list);

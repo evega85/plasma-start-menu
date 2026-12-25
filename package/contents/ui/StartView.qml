@@ -438,7 +438,14 @@ FocusScope {
                 id: panel
                 visible: pinnedPage.visible && scale > 0.5
                 anchors.centerIn: parent
-                width: Math.min(parent.width * 0.86, view.unit * 36)
+                // As wide as its apps need. The count stays while the folder fades out.
+                property int count: 0
+                readonly property var apps: view.openEntry ? view.openEntry.apps : null
+                onAppsChanged: if (apps) count = apps.length
+                readonly property real room: Math.min(parent.width * 0.86, view.unit * 36) - 20
+                readonly property int most: Math.max(3, Math.floor(room / 118))
+                readonly property int columns: Logic.balancedColumns(count, most)
+                width: Math.min(room, Math.max(view.unit * 15, columns * room / most)) + 20
                 height: Math.min(parent.height * 0.92, title.height + inner.implicitHeight + 44)
                 scale: view.openEntry ? 1 : 0.5
                 opacity: view.openEntry ? 1 : 0
@@ -472,9 +479,10 @@ FocusScope {
                         id: inner
                         width: innerPage.width
                         height: implicitHeight
-                        columns: Math.max(3, Math.floor(width / 118))
+                        columns: panel.columns
+                        centerLastRow: true
                         cellHeight: 128
-                    iconSize: 50
+                        iconSize: 50
                         grouping: false
                         entries: view.openEntry ? view.openEntry.apps.map(id => ({ id: id })) : []
                         lookup: pinGrid.lookup

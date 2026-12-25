@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs'; import assert from 'node:assert/strict';
 const src = readFileSync(new URL('../package/contents/ui/logic.js', import.meta.url), 'utf8').replace('.pragma library', '');
-const L = new Function(src + ';return {tidy,parse,group,canGroup,move,moveInside,takeOut,rename,ungroup,isPinned,pin,unpin,byLetter}')();
+const L = new Function(src + ';return {tidy,parse,group,canGroup,move,moveInside,takeOut,rename,ungroup,isPinned,pin,unpin,byLetter,balancedColumns}')();
 const P = [{ id: 'a' }, { id: 'b' }, { id: 'c' }, { name: 'F', apps: ['x', 'y'] }];
 const show = l => l.map(e => e.apps ? `${e.name}(${e.apps})` : e.id).join(' ');
 const before = JSON.stringify(P);
@@ -18,4 +18,6 @@ assert.equal(show(L.pin(P, 'x')), show(P)); assert.equal(show(L.pin(P, 'z')), sh
 for (const bad of ['', 'junk', '{}', 'null', '[null,3,{"apps":[]},{"id":""}]']) assert.deepEqual(L.parse(bad), []);
 const G = L.byLetter({ z: { name: 'Zed', row: 4 }, e2: { name: 'edit', row: 2 }, e: { name: 'Éclair', row: 1 }, n: { name: '7zip', row: 0 }, f: { name: 'Easy', row: 9 } });
 assert.equal(G.map(g => g.letter + ':' + g.apps.map(a => a.id)).join(' '), '#:n E:f,e,e2 Z:z');
+assert.equal([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map(n => L.balancedColumns(n, 5)).join(' '), '1 2 3 2 3 3 4 4 3 5 4 4');
+assert.equal(L.balancedColumns(0, 5), 1); assert.equal(L.balancedColumns(7, 3), 3);
 assert.equal(JSON.stringify(P), before); console.log('logic ok');

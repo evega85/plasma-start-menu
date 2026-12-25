@@ -1,5 +1,6 @@
 | Date | Entry | Open |
 |---|---|---|
+| 2026-12-24 | An open folder is sized to its apps: 2 side by side, 4 as 2+2, 5 as 3+2 (short row centred), 7 as 4+3. `balancedColumns` in logic.js, `centerLastRow` in PinGrid. Logic and drag tests pass; seen in the hidden session with 2, 4, 5, 6 and 7 apps | install and restart plasmashell |
 | 2026-12-21 | First version: folders, all apps by letter, file name search with filters, resize, settings page, cloud and skip folders | use it for a week or two, then publish |
 | 2026-12-22 | The open menu follows a change of zoom, resolution or panel; before, it stayed off the edge of the screen and a click could stretch it | |
 | 2026-12-22 | A pasted path finds its file or folder; half-typed paths complete; moved files are found by name | |

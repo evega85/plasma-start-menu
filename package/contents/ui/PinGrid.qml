@@ -12,6 +12,7 @@ Item {
     property real cellHeight: 94
     property int iconSize: 38
     property bool grouping: true      // off inside an open folder
+    property bool centerLastRow: false
     property color textColor: "white"
     property color hoverColor: "#22ffffff"
     property color plateColor: "#1affffff"
@@ -32,13 +33,20 @@ Item {
 
     implicitHeight: Math.max(1, Math.ceil(entries.length / columns)) * cellHeight
 
+    // How far a row that is not full moves in, to sit in the middle
+    function rowShift(row: int): real {
+        const count = entries.length - row * columns;
+        return centerLastRow && count > 0 && count < columns ? (columns - count) * cellWidth / 2 : 0;
+    }
+
     function track(x: real, y: real): void {
         const n = entries.length;
         outside = x < -16 || y < -16 || x > width + 16 || y > height + 16;
-        const col = Math.max(0, Math.min(columns - 1, Math.floor(x / cellWidth)));
         const row = Math.max(0, Math.floor(y / cellHeight));
+        const inRow = x - rowShift(row);
+        const col = Math.max(0, Math.min(columns - 1, Math.floor(inRow / cellWidth)));
         const i = row * columns + col;
-        const across = x / cellWidth - col;
+        const across = inRow / cellWidth - col;
         groupTarget = -1;
         insertAt = -1;
         if (outside && !grouping) return;
@@ -61,7 +69,7 @@ Item {
         visible: grid.insertAt >= 0 && grid.insertAt !== grid.dragIndex && grid.insertAt !== grid.dragIndex + 1
         readonly property bool atEnd: grid.insertAt > 0 && grid.insertAt % grid.columns === 0 && grid.insertAt === grid.entries.length
         readonly property int slot: atEnd ? grid.insertAt - 1 : grid.insertAt
-        x: (slot % grid.columns + (atEnd ? 1 : 0)) * grid.cellWidth - 1
+        x: (slot % grid.columns + (atEnd ? 1 : 0)) * grid.cellWidth - 1 + grid.rowShift(Math.floor(slot / grid.columns))
         y: Math.floor(slot / grid.columns) * grid.cellHeight + 10
         width: 3; height: grid.cellHeight - 20
         color: grid.accentColor
@@ -79,7 +87,7 @@ Item {
             readonly property bool dragging: grid.dragIndex === index
             readonly property bool target: grid.groupTarget === index
 
-            x: (index % grid.columns) * grid.cellWidth
+            x: (index % grid.columns) * grid.cellWidth + grid.rowShift(Math.floor(index / grid.columns))
             y: Math.floor(index / grid.columns) * grid.cellHeight
             width: grid.cellWidth
             height: grid.cellHeight

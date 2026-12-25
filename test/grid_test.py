@@ -11,11 +11,11 @@ app = QGuiApplication([])
 h = Path(sys.argv[1]) / 'Harness.qml'
 h.write_text('''import QtQuick
 import "%s"
-Rectangle { id: r; width: 600; height: 400; color: "#2a2e32"; property string log: ""; property bool grp: true; property int gh: 400
+Rectangle { id: r; width: 600; height: 400; color: "#2a2e32"; property string log: ""; property bool grp: true; property int gh: 400; property bool mid: false
  property var list: [{id:"a"},{id:"b"},{id:"c"},{name:"F",apps:["x","y"]},{id:"d"},{id:"e"},{id:"g"}]
  Component { id: ic; Rectangle { property var source; anchors.fill: parent; color: "steelblue" } }
  Flickable { anchors.fill: parent; contentHeight: 700; acceptedButtons: Qt.NoButton
- PinGrid { id: g; objectName: "g"; width: 600; height: r.gh; grouping: r.grp; entries: r.list; iconComponent: ic; lookup: id => ({name:id,icon:id})
+ PinGrid { id: g; objectName: "g"; width: 600; height: r.gh; grouping: r.grp; centerLastRow: r.mid; entries: r.list; iconComponent: ic; lookup: id => ({name:id,icon:id})
   onLaunch: id => r.log += "launch " + id; onOpenFolder: i => r.log += "open " + i; onMenuRequested: i => r.log += "menu " + i
   onGrouped: (f,o) => r.log += "group " + f + ">" + o; onMoved: (f,a) => r.log += "move " + f + "@" + a; onDraggedOut: id => r.log += "out " + id } } }''' % ui.as_uri())
 v = QQuickView(); v.setSource(QUrl.fromLocalFile(str(h))); assert v.status() == QQuickView.Status.Ready, v.errors()
@@ -44,4 +44,11 @@ check(drag(c(0), QPoint(300, 390)), 'move 0@7');
 root.setProperty('gh', 200)
 check(drag(c(0), QPoint(300, 330)), 'out a')
 check(drag(c(0), c(2, 45)), 'move 0@3')
+# 7 apps in 6 columns, short row centred: the last app sits at 250-350
+root.setProperty('mid', True)
+QTest.mouseClick(v, Qt.LeftButton, Qt.NoModifier, QPoint(300, 134)); check(result(), 'launch g')
+check(drag(c(0), QPoint(270, 134)), 'move 0@6')
+check(drag(c(0), QPoint(330, 134)), 'move 0@7')
+check(drag(c(0), QPoint(60, 134)), 'move 0@6')
+check(drag(QPoint(300, 134), c(1, -45)), 'move 6@1')
 sys.exit(check.bad)
